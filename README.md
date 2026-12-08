@@ -102,6 +102,12 @@ uv run tpt quarterly-snapshot \
   --delta "unchanged from prior quarter"
 ```
 
+A monthly review scores evidence dated through that month, including earlier
+evidence. A July invalidation leaves a June close intact. When a reviewer
+backfills an older event, its event date determines its place in the score.
+The review uses currently active pillars created by the close. Reconstructing
+a retired pillar or the text as originally published requires its Git revision.
+
 ## Run
 
 ```bash

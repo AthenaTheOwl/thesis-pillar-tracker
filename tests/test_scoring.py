@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -11,6 +12,7 @@ from thesis_pillar_tracker.model import (
     validate_pillar_id,
 )
 from thesis_pillar_tracker.scoring import (
+    create_monthly_report,
     month_evidence_count,
     pillar_standing,
 )
@@ -114,3 +116,28 @@ def test_validate_pillar_id_rejects_malformed(bad_id: str) -> None:
     # Pins the PILLAR_ID_RE guard in validate_pillar_id.
     with pytest.raises(ArtifactError):
         validate_pillar_id(bad_id)
+
+
+def test_monthly_close_excludes_later_evidence_and_new_pillars(tmp_path: Path) -> None:
+    from thesis_pillar_tracker.validation import validate_monthly_review
+
+    _new_pillar(tmp_path, "power")
+    _log(tmp_path, "power", "CONFIRMS", "2026-06-30")
+    _log(tmp_path, "power", "INVALIDATES", "2026-07-01")
+    _log(tmp_path, "power", "NEUTRAL", "2026-05-31")  # logged after the July event
+    _new_pillar(tmp_path, "cooling")
+    later = tmp_path / "thesis" / "cooling.md"
+    later.write_text(later.read_text().replace("2026-06-01", "2026-07-01"))
+
+    assert main(["monthly-review", "--root", str(tmp_path), "--month", "2026-06"]) == 0
+    review = tmp_path / "monthly_reviews" / "2026-06.md"
+    text = review.read_text()
+    assert "cooling" not in text
+    assert "- Verdict: CONFIRMS" in text and "portfolio_action_required: false" in text
+    validate_monthly_review(tmp_path, review)
+    june = json.loads(create_monthly_report(tmp_path, "2026-06").read_text())
+    assert (june["evidence_score"], june["evidence_count_this_month"]) == (1, 1)
+    assert june["notes"].endswith("2 accepted evidence rows")
+    july = [json.loads(line) for line in create_monthly_report(tmp_path, "2026-07").read_text().splitlines()]
+    assert {row["pillar_id"] for row in july} == {"power", "cooling"}
+    assert next(row for row in july if row["pillar_id"] == "power")["verdict"] == "INVALIDATES"

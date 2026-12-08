@@ -8,7 +8,7 @@ from typing import Any
 
 VALID_STATUSES = {"active", "weakened", "invalidated", "retired"}
 PILLAR_ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-MONTH_RE = re.compile(r"^\d{4}-\d{2}$")
+MONTH_RE = re.compile(r"^\d{4}-(?:0[1-9]|1[0-2])$")
 QUARTER_RE = re.compile(r"^\d{4}Q[1-4]$")
 EVIDENCE_RE = re.compile(
     r"^- \d{4}-\d{2}-\d{2} "
@@ -192,6 +192,19 @@ def load_pillars(root: Path) -> list[Pillar]:
             raise ArtifactError(f"{path}: missing fields: {', '.join(missing)}")
         pillars.append(Pillar(path=path, data=data, body=body))
     return pillars
+
+
+def pillars_created_by(pillars: list[Pillar], month: str) -> list[Pillar]:
+    """Return pillars whose recorded creation month is at or before the close."""
+    available = []
+    for pillar in pillars:
+        try:
+            created = date.fromisoformat(str(pillar.data.get("created", "")))
+        except ValueError as exc:
+            raise ArtifactError(f"{pillar.path}: created must be an ISO date") from exc
+        if created.isoformat()[:7] <= month:
+            available.append(pillar)
+    return available
 
 
 def active_pillars(root: Path) -> list[Pillar]:

@@ -176,7 +176,7 @@ def cmd_show(args: argparse.Namespace) -> int:
 
 
 def cmd_validate(args: argparse.Namespace) -> int:
-    from scripts.validate_pillar_schema import validate_repo
+    from thesis_pillar_tracker.validation import validate_repo
 
     validate_repo(Path(args.root))
     print("OK: pillar schema validated.")

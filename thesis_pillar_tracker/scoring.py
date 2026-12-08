@@ -10,6 +10,7 @@ from thesis_pillar_tracker.model import (
     Pillar,
     active_pillars,
     clean_single_line,
+    pillars_created_by,
     today_iso,
     validate_month,
     validate_pillar_id,
@@ -82,10 +83,11 @@ def month_evidence_count(pillar: Pillar, month: str) -> int:
 
 def render_monthly_review(month: str, pillars: list[Pillar]) -> str:
     month = validate_month(month)
+    pillars = pillars_created_by(pillars, month)
     if not pillars:
-        raise ArtifactError("monthly review requires at least one active pillar")
+        raise ArtifactError(f"no active pillars had been created by {month}")
 
-    ranked = rank_pillars(pillars)
+    ranked = rank_pillars(pillars, through_month=month)
     action_required = any(s.score < 0 for s in ranked)
     pillar_lines = "\n".join(f"  - {pillar.id}" for pillar in pillars)
     verdict_sections = "\n\n".join(
@@ -139,7 +141,9 @@ def render_monthly_report_jsonl(
     portfolio_action_required: bool = False,
 ) -> str:
     month = validate_month(month)
-    ranked = rank_pillars(pillars)
+    ranked = rank_pillars(pillars_created_by(pillars, month), through_month=month)
+    if not ranked:
+        raise ArtifactError(f"no active pillars had been created by {month}")
     action_required = portfolio_action_required or any(s.score < 0 for s in ranked)
     rows = []
     for standing in ranked:
@@ -202,7 +206,7 @@ def parse_evidence(pillar: Pillar) -> list[EvidenceRow]:
         source = rest[rest.index("[") + 1 : rest.index("]")]
         note = rest.split("] - ", 1)[1]
         rows.append(EvidenceRow(date=date, verdict=verdict, source=source, note=note))
-    return rows
+    return sorted(rows, key=lambda row: row.date)
 
 
 def classify_standing(score: int, has_invalidating: bool, evidence_count: int) -> str:
@@ -218,8 +222,10 @@ def classify_standing(score: int, has_invalidating: bool, evidence_count: int) -
     return "holding"
 
 
-def pillar_standing(pillar: Pillar) -> PillarStanding:
+def pillar_standing(pillar: Pillar, *, through_month: str | None = None) -> PillarStanding:
     evidence = parse_evidence(pillar)
+    if through_month is not None:
+        evidence = [row for row in evidence if row.date[:7] <= through_month]
     real = [row for row in evidence if row.source != "scaffold"]
     score = sum(VERDICT_WEIGHT.get(row.verdict, 0) for row in real)
     has_invalidating = any(row.verdict == "INVALIDATES" for row in real)
@@ -233,13 +239,15 @@ def pillar_standing(pillar: Pillar) -> PillarStanding:
     )
 
 
-def rank_pillars(pillars: list[Pillar]) -> list[PillarStanding]:
+def rank_pillars(
+    pillars: list[Pillar], *, through_month: str | None = None
+) -> list[PillarStanding]:
     """Rank pillars by how strongly the accepted evidence still backs the constraint.
 
     Highest score (constraint best supported) first; ties break on more evidence,
     then pillar id for stability.
     """
-    standings = [pillar_standing(pillar) for pillar in pillars]
+    standings = [pillar_standing(pillar, through_month=through_month) for pillar in pillars]
     standings.sort(key=lambda s: (-s.score, -len(s.real_evidence), s.id))
     return standings
 
