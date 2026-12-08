@@ -13,7 +13,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from thesis_pillar_tracker.model import Pillar, load_pillars
+from thesis_pillar_tracker.model import Pillar, latest_review_proposal, load_pillars
 from thesis_pillar_tracker.scoring import (
     VALID_VERDICTS,
     VERDICT_WEIGHT,
@@ -47,7 +47,7 @@ c1.metric("pillars", total)
 c2.metric("holding", holding, help="net-positive accepted evidence")
 c3.metric("at risk", at_risk, help="net-negative or invalidated", delta=None)
 
-st.subheader("pillar standing - ranked")
+st.subheader("Accepted pillar standings")
 st.dataframe(
     [
         {
@@ -79,6 +79,13 @@ else:
         f"score {strongest.score:+d} from {len(strongest.real_evidence)} accepted "
         "evidence rows). no pillar is currently net-negative."
     )
+
+proposal = latest_review_proposal(REPO)
+if proposal:
+    st.subheader(f"Review proposal · {proposal.path.stem}")
+    st.write(proposal.summary)
+    with st.expander("Read the observations and primary sources"):
+        st.markdown(proposal.body)
 
 st.subheader("inspect a pillar")
 by_id = {s.id: s for s in standings}

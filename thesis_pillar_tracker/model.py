@@ -44,6 +44,25 @@ def today_iso() -> str:
     return date.today().isoformat()
 
 
+@dataclass(frozen=True)
+class ReviewProposal:
+    path: Path
+    summary: str
+    body: str
+
+
+def latest_review_proposal(root: Path) -> ReviewProposal | None:
+    paths = (root / "review_proposals").glob("????-??-??.md")
+    path = max(paths, default=None)
+    if path is None:
+        return None
+    metadata, body = parse_frontmatter(path.read_text(encoding="utf-8"))
+    summary = metadata.get("summary")
+    if not isinstance(summary, str) or not summary.strip():
+        raise ArtifactError(f"{path} requires a summary")
+    return ReviewProposal(path, summary, body)
+
+
 def clean_single_line(value: str, field_name: str) -> str:
     cleaned = " ".join(value.strip().split())
     if not cleaned:

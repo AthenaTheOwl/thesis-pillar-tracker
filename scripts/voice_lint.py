@@ -19,6 +19,7 @@ DEFAULT_TARGETS = [
     ROOT / "specs",
     ROOT / "thesis",
     ROOT / "monthly_reviews",
+    ROOT / "review_proposals",
     ROOT / "quarterly_snapshots",
 ]
 SKIP_NAMES = {"AGENTS.md"}

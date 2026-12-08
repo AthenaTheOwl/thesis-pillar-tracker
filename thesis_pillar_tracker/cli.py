@@ -8,6 +8,7 @@ from thesis_pillar_tracker.model import (
     ArtifactError,
     create_pillar,
     create_quarterly_snapshot,
+    latest_review_proposal,
     load_pillars,
 )
 from thesis_pillar_tracker.scoring import (
@@ -172,6 +173,10 @@ def cmd_show(args: argparse.Namespace) -> int:
             f"(score {weakest.score:+d}); latest evidence {weakest.latest_verdict}. "
             "review before next monthly close."
         )
+    proposal = latest_review_proposal(Path(args.root))
+    if proposal:
+        print(f"\nReview proposal dated {proposal.path.stem}\n{proposal.summary}")
+        print(f"Read the observations and sources in {proposal.path.relative_to(args.root).as_posix()}")
     return 0
 
 
@@ -185,7 +190,8 @@ def cmd_validate(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
-    args = parser.parse_args(argv)
+    arguments = sys.argv[1:] if argv is None else argv
+    args = parser.parse_args(arguments or ["show"])
     try:
         return args.func(args)
     except ArtifactError as exc:

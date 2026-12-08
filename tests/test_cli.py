@@ -152,6 +152,23 @@ def _seed_three_pillars(tmp_path: Path) -> None:
     log("gamma-pillar", "INVALIDATES", "2026-06-12")
 
 
+def test_review_proposals_leave_accepted_standings_intact(tmp_path, capsys):
+    _seed_three_pillars(tmp_path)
+    capsys.readouterr()
+    assert main(["show", "--root", str(tmp_path)]) == 0
+    baseline = capsys.readouterr().out
+    path = tmp_path / "review_proposals" / "2026-12-08.md"
+    path.parent.mkdir()
+    path.write_text("---\nsummary: Proposed CONFIRMS for alpha.\n---\n\n"
+                    "- 2026-12-08 CONFIRMS [candidate] - proposed observation\n", encoding="utf-8")
+
+    assert main(["show", "--root", str(tmp_path)]) == 0
+    standings, proposal = capsys.readouterr().out.split("\nReview proposal dated 2026-12-08")
+    assert standings == baseline
+    assert "Proposed CONFIRMS for alpha." in proposal
+    assert "review_proposals/2026-12-08.md" in proposal
+
+
 def test_rank_pillars_orders_by_evidence_score(tmp_path: Path) -> None:
     _seed_three_pillars(tmp_path)
     standings = rank_pillars(load_pillars(tmp_path))

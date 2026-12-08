@@ -1,9 +1,6 @@
 # thesis-pillar-tracker
 
-Six constraints hold up one investing thesis. Five are still standing. One —
-ABF substrate supply — went down this month: two evidence rows, latest verdict
-INVALIDATES, score -2. The tracker stamps that on the page so nobody pretends the
-thesis is intact when a leg has already snapped.
+Micron has secured buyers for most of its 2027 HBM bits. PJM's July auction cleared at the $325/MW-day cap. The December 8 review proposes one CONFIRMS tag for each disclosure. Acceptance would move HBM allocation from +2 to +3 and PJM capacity from 0 to +1. The standings below use the accepted ledger. [December review and primary sources](review_proposals/2026-12-08.md)
 
 ## What it does
 
@@ -26,7 +23,7 @@ One command, no setup. It reads the committed pillars and prints where each
 constraint stands:
 
 ```bash
-uv run tpt show
+uv run tpt
 ```
 
 ```
@@ -46,7 +43,7 @@ strongest constraint: hbm-allocation-2027 (holding, score +2 from 3 evidence row
 watch: substrate-abf-supply is invalidated (score -2); latest evidence INVALIDATES. review before next monthly close.
 ```
 
-Ranked by standing, the broken pillar at the bottom. Read-only, offline.
+The CLI also prints the December proposal summary and its local path. `tpt show` displays the same report. Both commands work offline.
 
 ## live demo
 
