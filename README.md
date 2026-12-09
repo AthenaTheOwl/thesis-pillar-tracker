@@ -1,6 +1,6 @@
 # thesis-pillar-tracker
 
-Micron has secured buyers for most of its 2027 HBM bits. PJM's July auction cleared at the $325/MW-day cap. The December 8 review proposes one CONFIRMS tag for each disclosure. Acceptance would move HBM allocation from +2 to +3 and PJM capacity from 0 to +1. The standings below use the accepted ledger. [December review and primary sources](review_proposals/2026-12-08.md)
+Micron says it is completing agreements for the vast majority of its 2027 HBM supply. PJM's July auction cleared at the $325/MW-day cap. The December 8 review proposes one CONFIRMS tag for each disclosure. Acceptance would move HBM allocation from +2 to +3 and PJM capacity from 0 to +1. The standings below use the accepted ledger. [December review and primary sources](review_proposals/2026-12-08.md)
 
 ## What it does
 
