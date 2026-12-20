@@ -17,6 +17,7 @@ from thesis_pillar_tracker.model import Pillar, latest_review_proposal, load_pil
 from thesis_pillar_tracker.scoring import (
     VALID_VERDICTS,
     VERDICT_WEIGHT,
+    classify_standing,
     pillar_standing,
     rank_pillars,
 )
@@ -86,6 +87,20 @@ if proposal:
     st.write(proposal.summary)
     with st.expander("Read the observations and primary sources"):
         st.markdown(proposal.body)
+
+    if proposal.path.stem == "2026-12-20":
+        st.markdown("**What would you accept?**")
+        st.caption("Preview one point per observation. Both Micron disclosures describe the same allocation. No files change.")
+        pending = {"hbm-allocation-2027": "Micron’s 2027 HBM allocation",
+                   "pjm-capacity-2027": "PJM’s July 2026 auction"}
+        for current in standings:
+            if current.id not in pending:
+                continue
+            accept = st.checkbox(pending[current.id], key=f"preview-{current.id}")
+            score = current.score + (VERDICT_WEIGHT["CONFIRMS"] if accept else 0)
+            invalidated = any(row.verdict == "INVALIDATES" for row in current.real_evidence)
+            label = classify_standing(score, invalidated, len(current.real_evidence) + int(accept))
+            st.write(f"Accepted {current.score:+d} ({current.standing}) → preview {score:+d} ({label})")
 
 st.subheader("inspect a pillar")
 by_id = {s.id: s for s in standings}
