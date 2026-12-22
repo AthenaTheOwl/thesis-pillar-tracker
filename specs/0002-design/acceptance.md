@@ -1,4 +1,4 @@
-# Acceptance - 0002
+# Acceptance: 0002
 
 ## Done Means
 

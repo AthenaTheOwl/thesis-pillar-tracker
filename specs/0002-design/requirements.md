@@ -1,4 +1,4 @@
-# Requirements - 0002 Design
+# Requirements: 0002 Design
 
 ## Functional Requirements
 

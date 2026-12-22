@@ -1,4 +1,4 @@
-# Ledger - 0002
+# Ledger: 0002
 
 ## Decision Records
 

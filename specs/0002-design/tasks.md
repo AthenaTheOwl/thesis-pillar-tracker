@@ -1,4 +1,4 @@
-# Tasks - 0002
+# Tasks: 0002
 
 - [x] Add Python packaging with uv dependency groups.
 - [x] Add `tpt` CLI entry point.

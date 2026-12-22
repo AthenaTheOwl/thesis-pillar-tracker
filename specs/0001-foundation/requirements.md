@@ -1,4 +1,4 @@
-# Requirements — 0001 Foundation
+# Requirements: 0001 Foundation
 
 The scaffold for Thesis Pillar Tracker. Implementation lives in later specs.
 

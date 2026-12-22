@@ -1,4 +1,4 @@
-# Design - 0002
+# Design: 0002
 
 ## Package
 

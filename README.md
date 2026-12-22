@@ -4,17 +4,17 @@ Micron says it has sold its 2027 HBM supply and settled prices and volumes. A se
 
 ## What it does
 
-A thesis is a story, and stories survive their own falsification by accident — the
+A thesis is a story, and stories survive their own falsification by accident: the
 number that broke them gets filed somewhere and the narrative keeps walking. This
 repo refuses that. It breaks the thesis into 6 to 12 named, falsifiable pillars,
 each with a written claim and the exact condition that would kill it. Then it logs
-accepted evidence against each pillar — CONFIRMS, WEAKENS, NEUTRAL, INVALIDATES —
+accepted evidence against each pillar (CONFIRMS, WEAKENS, NEUTRAL, INVALIDATES)
 and scores every constraint by how strongly the evidence still holds it up.
 
 Six starter pillars ship checked in: CoWoS packaging, ERCOT load, HBM allocation,
 PJM capacity, ABF substrate, transformer lead times. Each month it writes one
 review file; each quarter, one binding-constraint snapshot. The evidence is the
-audit trail, so a pillar can't quietly survive being invalidated — the standing
+audit trail, so a pillar can't quietly survive being invalidated: the standing
 table puts it last and labels it.
 
 ## try it
@@ -49,7 +49,7 @@ The CLI also prints the December proposal summary and its local path. `tpt show`
 
 A root `streamlit_app.py` renders the same ranked standing as an interactive
 page: metrics, a ranked table, a headline callout, and a per-pillar evidence
-inspector. It reads the committed `thesis/*.md` directly - no network, no secrets.
+inspector. It reads the committed `thesis/*.md` directly, with no network, no secrets.
 
 Run locally:
 
@@ -64,17 +64,17 @@ Deploy on Streamlit Community Cloud: New app -> repo
 
 ## How it connects
 
-The pillars are not abstract — they name the same chokepoints the rest of the
+The pillars are not abstract. They name the same chokepoints the rest of the
 cluster instruments. This repo is the scoreboard; the siblings are the wires.
 
-- [grid-silicon](https://github.com/AthenaTheOwl/grid-silicon) — the ERCOT
+- [grid-silicon](https://github.com/AthenaTheOwl/grid-silicon): the ERCOT
   load and transformer pillars, as phantom-vs-real megawatts on the wire.
-- [interconnect-alpha](https://github.com/AthenaTheOwl/interconnect-alpha) —
+- [interconnect-alpha](https://github.com/AthenaTheOwl/interconnect-alpha):
   the survival model behind the PJM-capacity and ERCOT-load constraints.
 - [chip-supply-chain-map](https://github.com/AthenaTheOwl/chip-supply-chain-map)
-  / [fab-risk-radar](https://github.com/AthenaTheOwl/fab-risk-radar) — the CoWoS,
+  / [fab-risk-radar](https://github.com/AthenaTheOwl/fab-risk-radar): the CoWoS,
   HBM, and ABF-substrate pillars, traced back to the fabs they bind.
-- [earnings-pillar-diff](https://github.com/AthenaTheOwl/earnings-pillar-diff) —
+- [earnings-pillar-diff](https://github.com/AthenaTheOwl/earnings-pillar-diff):
   reads earnings transcripts for the evidence rows this tracker logs.
 
 ## CLI examples
