@@ -1,8 +1,8 @@
-# Tasks — 0001 Foundation
+# Tasks: 0001 Foundation
 
 Ordered for the first 2-3 PRs after this scaffold.
 
-## PR 1 — Pillar schema + first six pillars
+## PR 1: Pillar schema + first six pillars
 
 - [ ] Add `schemas/pillar.schema.json` constraining YAML frontmatter
 - [ ] Add `scripts/validate_pillar_schema.py`
@@ -11,14 +11,14 @@ Ordered for the first 2-3 PRs after this scaffold.
 - [ ] Add a `Makefile` target `make validate` that runs both scripts
 - [ ] Confirm `make validate` passes locally
 
-## PR 2 — Backfill three months of evidence
+## PR 2: Backfill three months of evidence
 
 - [ ] For each of the six pillars, log evidence from the prior 3 months
 - [ ] Format every entry as `YYYY-MM-DD VERDICT [source] — note`
 - [ ] Re-run `make validate`
 - [ ] Open `monthly_reviews/2026-06.md` and write a review skeleton
 
-## PR 3 — CLI surface
+## PR 3: CLI surface
 
 - [ ] Add `pyproject.toml` with `tpt` console script
 - [ ] Implement `tpt new-pillar`

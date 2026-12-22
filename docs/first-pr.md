@@ -10,13 +10,13 @@ voice lint, and the first six pillars. No CLI yet.
 
 ## Files changed
 
-- `schemas/pillar.schema.json` (new) — JSON Schema for the YAML
+- `schemas/pillar.schema.json` (new): JSON Schema for the YAML
   frontmatter block. Required fields: id, title, claim, falsification,
   created, status. Status enum: active, weakened, invalidated, retired.
-- `scripts/validate_pillar_schema.py` (new) — walks `thesis/`, parses
+- `scripts/validate_pillar_schema.py` (new): walks `thesis/`, parses
   frontmatter, validates against the schema, asserts pillar count is in
   [6, 12].
-- `scripts/voice_lint.py` (new) — copied from sports-prediction-os; the
+- `scripts/voice_lint.py` (new): copied from sports-prediction-os; the
   banned word list is the source of truth there, do not duplicate the
   list in commentary.
 - `thesis/chip-cowos-2027.md` (new)
@@ -25,7 +25,7 @@ voice lint, and the first six pillars. No CLI yet.
 - `thesis/ercot-load-2027.md` (new)
 - `thesis/transformer-leadtime.md` (new)
 - `thesis/substrate-abf-supply.md` (new)
-- `Makefile` (new) — `make validate` target running both scripts.
+- `Makefile` (new): `make validate` target running both scripts.
 
 ## What each pillar file contains
 

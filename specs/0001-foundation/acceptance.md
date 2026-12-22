@@ -1,4 +1,4 @@
-# Acceptance — 0001 Foundation
+# Acceptance: 0001 Foundation
 
 ## What v0 done means
 
@@ -22,11 +22,11 @@ Expected: zero exit codes; help text lists three subcommands.
 
 ## Gates to pass
 
-- `python scripts/voice_lint.py thesis/ monthly_reviews/` — no banned
+- `python scripts/voice_lint.py thesis/ monthly_reviews/`: no banned
   terms.
-- `python scripts/validate_pillar_schema.py` — every pillar file matches
+- `python scripts/validate_pillar_schema.py`: every pillar file matches
   the schema and the active-pillar count is in [6, 12].
-- `uv run pytest` — smoke tests for each CLI subcommand pass.
+- `uv run pytest`: smoke tests for each CLI subcommand pass.
 
 ## Out of scope for acceptance
 

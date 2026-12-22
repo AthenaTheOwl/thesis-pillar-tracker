@@ -1,4 +1,4 @@
-# AGENTS.md — thesis-pillar-tracker
+# AGENTS.md: thesis-pillar-tracker
 
 Operating contract for AI agents (Claude, Codex, Cursor) working in this
 repo. Conventions match the wider AthenaTheOwl portfolio.

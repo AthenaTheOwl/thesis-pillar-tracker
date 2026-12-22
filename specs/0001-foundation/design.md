@@ -1,4 +1,4 @@
-# Design — 0001 Foundation
+# Design: 0001 Foundation
 
 ## Architecture sketch
 
@@ -50,13 +50,13 @@ portfolio_action_required: false
 
 ## CLI surface (spec 0002)
 
-- `tpt new-pillar --id ID --title TITLE` — creates `thesis/ID.md` from
+- `tpt new-pillar --id ID --title TITLE`: creates `thesis/ID.md` from
   template.
-- `tpt log-evidence --pillar ID --source URL --verdict V` — appends a
+- `tpt log-evidence --pillar ID --source URL --verdict V`: appends a
   line to the pillar evidence log.
-- `tpt monthly-review --month YYYY-MM` — generates the review file
+- `tpt monthly-review --month YYYY-MM`: generates the review file
   skeleton; human fills in verdicts.
-- `tpt quarterly-snapshot --quarter YYYYQn` — generates the snapshot
+- `tpt quarterly-snapshot --quarter YYYYQn`: generates the snapshot
   file skeleton.
 
 ## Schema validation
