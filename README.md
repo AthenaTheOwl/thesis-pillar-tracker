@@ -1,6 +1,6 @@
 # thesis-pillar-tracker
 
-Micron says it has sold its 2027 HBM supply and settled prices and volumes. A second disclosure about the same bits earns no second point. In the [December 20 review](review_proposals/2026-12-20.md), try accepting the HBM observation, the PJM observation or both. The accepted standings stay put until a human records a verdict.
+PJM's December 22 auction cleared at its $337.83 cap with a 7.1% reserve margin, down from 14.4%. The [December 25 review](review_proposals/2026-12-25.md) puts that result next to July's auction and Micron's sold-out 2027 HBM supply. Try accepting any of the three. The accepted standings stay put until a human records a verdict.
 
 ## What it does
 

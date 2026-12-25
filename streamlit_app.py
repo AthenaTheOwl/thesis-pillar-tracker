@@ -88,18 +88,20 @@ if proposal:
     with st.expander("Read the observations and primary sources"):
         st.markdown(proposal.body)
 
-    if proposal.path.stem == "2026-12-20":
+    if proposal.path.stem == "2026-12-25":
         st.markdown("**What would you accept?**")
-        st.caption("Preview one point per observation. Both Micron disclosures describe the same allocation. No files change.")
-        pending = {"hbm-allocation-2027": "Micron’s 2027 HBM allocation",
-                   "pjm-capacity-2027": "PJM’s July 2026 auction"}
+        st.caption("Preview one point per observation. The two PJM auctions cover different delivery years, and both cleared at the price cap. No files change.")
+        pending = {"hbm-allocation-2027": ["Micron’s 2027 HBM allocation"],
+                   "pjm-capacity-2027": ["PJM’s July 2026 auction, for 2028/29",
+                                         "PJM’s December 2026 auction, for 2029/30"]}
         for current in standings:
             if current.id not in pending:
                 continue
-            accept = st.checkbox(pending[current.id], key=f"preview-{current.id}")
-            score = current.score + (VERDICT_WEIGHT["CONFIRMS"] if accept else 0)
+            accepted = sum(st.checkbox(label, key=f"preview-{current.id}-{index}")
+                           for index, label in enumerate(pending[current.id]))
+            score = current.score + VERDICT_WEIGHT["CONFIRMS"] * accepted
             invalidated = any(row.verdict == "INVALIDATES" for row in current.real_evidence)
-            label = classify_standing(score, invalidated, len(current.real_evidence) + int(accept))
+            label = classify_standing(score, invalidated, len(current.real_evidence) + accepted)
             st.write(f"Accepted {current.score:+d} ({current.standing}) → preview {score:+d} ({label})")
 
 st.subheader("inspect a pillar")
